@@ -82,7 +82,7 @@ whoami, wrong for a space's knowledge.
 | Piece | What it does |
 | --- | --- |
 | MCP server `datum` (`datum mcp serve`) | `search_knowledge` — the space's knowledge bases; `satellite_call` / `satellite_task_result` — the team's satellite executors (operator role; mutating calls wait for a space admin's approval in the panel); `datum_whoami`; `datum_login` / `datum_status` from the shim. All the same tools the platform's agent uses |
-| Skill `datum-cli` | how to use the CLI as a person: discover commands from `--help`, `--space`, exit codes, the Polish-domain-content rule |
+| Skill `datum-cli` | how to use the CLI as a person: discover commands from `--help`, `--space`, exit codes, the Polish-domain-content rule; waiting for a signal of the space (`datum signals wait`) instead of polling |
 | Skill `datum-knowledge` | when to search the knowledge base and how to cite sources |
 | Skill `datum-ops` | when a satellite is the right tool, how to call a capability from its menu, and how to relay `pending_approval` honestly (a space admin decides in the panel) |
 | Skill `data-products` | building a governed data product with its owner: source and table ownership, the model (datasets, joins, the metric grammar, field sets, required filters), the draft, control questions, access policies, reading validation problems — through `datum data-products …`. A copy of Datum's built-in skill, so your local Claude and the space's agent follow the same rules |
@@ -182,6 +182,7 @@ command changes; bump the minor when the CLI it drives changes.
 | 1.3.0 | 0.515+ | #1682 | **Datum windows** (a Claude Code mod, 2.1.287+): one window per space beside the conversation — live conversation with the space's agent, running flows as cards, answering a flow agent's question card; tools `delegate` and `pane`, sync with your messages, → Claude quotes |
 | 1.3.1 | 0.515+ | #1682 | Datum windows start even when `/datum` is another plugin's: the command falls back to `/datum-windows`, and a refused registration no longer takes the tools and windows down with it |
 | 1.4.0 | 0.586+ | #3171, #3212 | skill `data-products` — a copy of Datum's built-in one; companion plugin `datum-data-products` (2.0.0) — the groundwork for a product on lake tables, for any data: namespace, owner space, credential, catalog, where the data is already described, shared pitfalls |
+| 1.5.0 | 0.604+ | #4027 | skill `datum-cli`: wait for a signal of the space with `datum signals wait <name> --key … --timeout …` — one background command instead of a polling loop or a sleep when the next step depends on a deployment, CI or a merge |
 | 1.3.2 | 0.515+ | #1682 | Datum windows list the space's flows always — running ones as cards, the rest with their last run and next schedule — and say why when flows cannot be read (a suspended space, Flows off) instead of hiding the section |
 
 ## Developing this repository

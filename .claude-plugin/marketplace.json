@@ -15,7 +15,7 @@
       "name": "datum",
       "source": "./plugins/datum",
       "description": "Datum from your own Claude Code: the agents of your spaces in windows beside the conversation, the space's agent tools over MCP (knowledge search, satellites) and the official `datum` CLI, signed in with your Microsoft account.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "productivity",
       "keywords": [
         "datum",

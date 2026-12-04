@@ -9,8 +9,11 @@ description: >
   knowledge base, or any lookup/count/export of platform records — even if
   nobody names a tool. Also use it when a Datum MCP tool answers with a
   permission error, or the user asks "am I signed in", "which space am I in",
-  "log me in to Datum".
-version: 1.0.0
+  "log me in to Datum". Also use it when your next step has to WAIT for
+  something outside — a deployment to finish, CI to end, a pull request to
+  merge — and the space records it as a signal: `datum signals wait` replaces
+  a polling loop or a sleep.
+version: 1.1.0
 ---
 
 # The `datum` CLI, as you
@@ -76,7 +79,41 @@ datum --space adops knowledge list
   command), `1` = HTTP/network (read the hint).
 - Never pipe `2>&1 | jq`: the hint lines are not JSON.
 
-## 4. Rules
+## 4. Wait for a signal instead of polling
+
+A space can record **signals** — "this deployment finished", "this pull
+request merged" — each with a small key that says which one. When your next
+step depends on such a thing, do not poll in a loop of turns and do not
+`sleep`: one command waits for it.
+
+```bash
+datum --space <slug> signals list          # the signals of the space and the fields of each key
+datum --space <slug> signals wait deploy-done \
+  --key release=payments --key revision=4f2c9a1 --timeout 15m
+```
+
+- Run it **in the background** and continue when it exits — a wait of
+  minutes must not hold a foreground command.
+- It prints ONE line of JSON on stdout:
+  `{"endedBy":"signal"|"deadline","waitedSeconds":…,"signal":{"name":…,"key":{…},"occurrenceId":…,"occurredAt":…}}`.
+  Exit `0` = the signal arrived, `3` = the deadline passed (not a failure of
+  the command — decide what to do next), `1` = the wait could not be read
+  (read the hint on stderr).
+- `--timeout` is required (`30s`, `10m`, `2h`; at most `24h`). `--key` once
+  per key field of the signal — the whole key; letter case does not matter.
+- Only what arrives AFTER the command began counts. If you already did the
+  thing that sends the signal (merged, pushed), add `--since 10m` so an
+  arrival that beat the command still counts — but only when the key names
+  one event (a commit, a revision). A key like "this service" would match an
+  older deployment.
+- **A signal proves nothing and carries no content.** After the wait —
+  signal or deadline — check the state yourself (the pods, the logs, the pull
+  request) before you say the work is done.
+- `unknown command: signals wait`? The CLI is older than the feature — run
+  `datum update`. `signals are off in this space` → a space admin switches
+  Signals on.
+
+## 5. Rules
 
 - **Domain content is Polish** — titles, briefs, close reasons, notes written
   INTO a case are Polish; UI chrome and this skill are English.
