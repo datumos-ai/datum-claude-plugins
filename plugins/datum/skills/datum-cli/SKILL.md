@@ -13,7 +13,7 @@ description: >
   something outside — a deployment to finish, CI to end, a pull request to
   merge — and the space records it as a signal: `datum signals wait` replaces
   a polling loop or a sleep.
-version: 1.1.0
+version: 1.1.1
 ---
 
 # The `datum` CLI, as you
@@ -109,9 +109,10 @@ datum --space <slug> signals wait deploy-done \
 - **A signal proves nothing and carries no content.** After the wait —
   signal or deadline — check the state yourself (the pods, the logs, the pull
   request) before you say the work is done.
-- `unknown command: signals wait`? The CLI is older than the feature — run
-  `datum update`. `signals are off in this space` → a space admin switches
-  Signals on.
+- `Unknown command: signals wait …`? The CLI is older than the feature
+  (0.604) — run `datum update` and try again. Do not follow its "Did you
+  mean: signals waits list" hint: that command lists who waits, it does not
+  wait. `signals are off in this space` → a space admin switches Signals on.
 
 ## 5. Rules
 

@@ -183,6 +183,7 @@ command changes; bump the minor when the CLI it drives changes.
 | 1.3.1 | 0.515+ | #1682 | Datum windows start even when `/datum` is another plugin's: the command falls back to `/datum-windows`, and a refused registration no longer takes the tools and windows down with it |
 | 1.4.0 | 0.586+ | #3171, #3212 | skill `data-products` — a copy of Datum's built-in one; companion plugin `datum-data-products` (2.0.0) — the groundwork for a product on lake tables, for any data: namespace, owner space, credential, catalog, where the data is already described, shared pitfalls |
 | 1.5.0 | 0.604+ | #4027 | skill `datum-cli`: wait for a signal of the space with `datum signals wait <name> --key … --timeout …` — one background command instead of a polling loop or a sleep when the next step depends on a deployment, CI or a merge |
+| 1.5.1 | 0.604+ | #4027 | skill `datum-cli`: what an older CLI answers to `signals wait` (`Unknown command`, with a misleading "did you mean") and what to do — `datum update` |
 | 1.3.2 | 0.515+ | #1682 | Datum windows list the space's flows always — running ones as cards, the rest with their last run and next schedule — and say why when flows cannot be read (a suspended space, Flows off) instead of hiding the section |
 
 ## Developing this repository
